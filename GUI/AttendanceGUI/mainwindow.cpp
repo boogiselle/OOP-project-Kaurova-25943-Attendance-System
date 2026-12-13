@@ -33,6 +33,9 @@ using namespace attendance;
 #ifndef ATTENDANCE_DATA_FILE
 #define ATTENDANCE_DATA_FILE "attendance_data.txt"
 #endif
+#ifndef ATTENDANCE_DEMO_FILE
+#define ATTENDANCE_DEMO_FILE "attendance_demo.txt"
+#endif
 
 // initialize the main window and repository
 MainWindow::MainWindow(QWidget *parent)
@@ -183,7 +186,21 @@ MainWindow::MainWindow(QWidget *parent)
     // load saved data
     try
     {
-        repository->load(manager, ATTENDANCE_DATA_FILE);
+        bool loaded = repository->load(manager, ATTENDANCE_DATA_FILE);
+
+        if (!loaded)
+        {
+            loaded = repository->load(manager, ATTENDANCE_DEMO_FILE);
+        }
+
+        if (!loaded)
+        {
+            QMessageBox::information(
+                this,
+                "information",
+                "No saved data found"
+            );
+        }
     }
     catch (const std::exception& error)
     {
@@ -191,7 +208,7 @@ MainWindow::MainWindow(QWidget *parent)
             this,
             "loading error",
             QString::fromStdString(error.what())
-            );
+        );
     }
 
     // update all tables and dashboard

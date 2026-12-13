@@ -21,4 +21,5 @@ target_link_libraries(AttendanceGUI
 target_compile_definitions(AttendanceGUI
     PRIVATE
         ATTENDANCE_DATA_FILE="${CMAKE_SOURCE_DIR}/attendance_data.txt"
+        ATTENDANCE_DEMO_FILE="${CMAKE_SOURCE_DIR}/attendance_demo.txt"
 )

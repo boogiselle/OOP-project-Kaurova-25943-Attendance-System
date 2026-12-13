@@ -1,0 +1,74 @@
+STUDENTS
+12
+67 "Damon" "Salvatore" "MOON-812-127" "FIT" 2
+68 "Elena" "Gilbert" "MOON-812-127" "FIT" 2
+69 "Bella" "Swan" "MOON-812-127" "FIT" 2
+70 "Edward" "Cullen" "MOON-812-127" "FIT" 2
+71 "Stefan" "Salvatore" "VOLTURI-913-128" "IIR" 3
+72 "Caroline" "Forbes" "VOLTURI-913-128" "IIR" 3
+73 "Alice" "Cullen" "VOLTURI-913-128" "IIR" 3
+74 "Jasper" "Hale" "VOLTURI-913-128" "IIR" 3
+75 "Bonnie" "Bennett" "FORKS-714-126" "FIT" 1
+76 "Katherine" "Pierce" "FORKS-714-126" "FIT" 1
+77 "Rosalie" "Hale" "FORKS-714-126" "FIT" 1
+78 "Emmett" "Cullen" "FORKS-714-126" "FIT" 1
+LESSONS
+9
+153 "Object-Oriented Programming (OOP)" "09.12.2026" "10:50" 1
+154 "Operating Systems (OS)" "10.12.2026" "09:00" 0
+155 "Introduction to Computer Networks (ICN)" "11.12.2026" "11:00" 1
+156 "Natural Language Processing (NLP)" "09.12.2026" "13:00" 0
+157 "Computer Vision Systems (CVS)" "11.12.2026" "09:00" 1
+158 "Advanced Deep Learning Methods (ADLM)" "13.12.2026" "10:00" 0
+159 "Computer Science (CS)" "10.12.2026" "12:00" 0
+160 "Programming (PRG)" "12.12.2026" "09:00" 1
+161 "Higher Mathematics (HM)" "13.12.2026" "12:00" 0
+LESSON GROUPS
+9
+153 "MOON-812-127"
+154 "MOON-812-127"
+155 "MOON-812-127"
+156 "VOLTURI-913-128"
+157 "VOLTURI-913-128"
+158 "VOLTURI-913-128"
+159 "FORKS-714-126"
+160 "FORKS-714-126"
+161 "FORKS-714-126"
+ATTENDANCE RECORDS
+36
+1 67 153 0
+2 68 153 0
+3 69 153 1
+4 70 153 0
+5 67 154 0
+6 68 154 1
+7 69 154 0
+8 70 154 0
+9 67 155 1
+10 68 155 0
+11 69 155 0
+12 70 155 0
+13 71 156 0
+14 72 156 0
+15 73 156 1
+16 74 156 0
+17 71 157 1
+18 72 157 0
+19 73 157 0
+20 74 157 0
+21 71 158 0
+22 72 158 0
+23 73 158 0
+24 74 158 1
+25 75 159 0
+26 76 159 1
+27 77 159 0
+28 78 159 0
+29 75 160 1
+30 76 160 0
+31 77 160 0
+32 78 160 0
+33 75 161 0
+34 76 161 0
+35 77 161 1
+36 78 161 0
