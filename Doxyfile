@@ -573,7 +573,7 @@ TIMESTAMP              = NO
 # которые обычно генерируются, когда WARNINGS установлен в YES.
 # Значение по умолчанию: NO.
 
-EXTRACT_ALL            = NO
+EXTRACT_ALL            = YES
 
 # Если тег EXTRACT_PRIVATE установлен в YES, все закрытые члены класса будут
 # включены в документацию.
@@ -1057,7 +1057,7 @@ WARN_LOGFILE           =
 # Примечание: Если этот тег оставлен пустым, будет выполнен поиск в текущем
 # каталоге.
 
-INPUT                  = C:/Users/user/Desktop/dying2/oop/project
+INPUT                  = .
 
 # Тег INPUT_ENCODING задаёт кодировку символов, используемую во входных файлах,
 # которую Doxygen использует для внутреннего хранения. По умолчанию используется
@@ -1156,8 +1156,9 @@ RECURSIVE              = YES
 # Обратите внимание: относительные пути вычисляются относительно каталога, из
 # которого запускается Doxygen.
 
-EXCLUDE                = C:/Users/user/Desktop/dying2/oop/project/tests \
-                         C:/Users/user/Desktop/dying2/oop/project/build
+EXCLUDE                = tests \
+                         build \
+                         docs
 
 # Если тег EXCLUDE_SYMLINKS установлен в YES, символические ссылки (на файлы или
 # каталоги) будут исключены из входных данных.
