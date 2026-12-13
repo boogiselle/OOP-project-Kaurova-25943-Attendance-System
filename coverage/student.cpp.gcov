@@ -1,0 +1,60 @@
+        -:    0:Source:C:/Users/user/Desktop/dying2/oop/project/my_lib/student.cpp
+        -:    0:Graph:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\student.cpp.gcno
+        -:    0:Data:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\student.cpp.gcda
+        -:    0:Runs:6
+        -:    1:#include "student.h"
+        -:    2:#include <stdexcept>
+        -:    3:
+        -:    4:namespace attendance {
+       88:    5:	Student::Student(int id, const std::string& firstName, const std::string& lastName, const std::string& group, const std::string& faculty, int course)
+       88:    6:		:id(id), firstName(firstName), lastName(lastName), group(group), faculty(faculty), course(course)
+        -:    7:	{
+        -:    8:		// validate student data
+       88:    9:		if (id <= 0) throw std::invalid_argument("ID must be positive");
+       84:   10:		if (firstName.empty() || lastName.empty()) throw std::invalid_argument("name can't be empty");
+      80*:   11:		if (group.empty() || faculty.empty()) throw std::invalid_argument("group and faculty can't be empty");
+       80:   12:		if (course <= 0) throw std::invalid_argument("course number must be positive");
+      124:   13:	}
+        -:   14:
+       92:   15:	int Student::getID() const { return id; }
+       24:   16:	std::string Student::getFirstName() const { return firstName; }
+       20:   17:	std::string Student::getLastName() const { return lastName; }
+       60:   18:	std::string Student::getGroup() const { return group; }
+       12:   19:	std::string Student::getFaculty() const { return faculty; }
+       12:   20:	int Student::getCourse() const { return course; }
+        -:   21:
+    #####:   22:	void Student::setFirstName(const std::string& firstName)
+        -:   23:	{
+    #####:   24:		if (firstName.empty()) throw std::invalid_argument("first name can't be empty");
+        -:   25:
+    #####:   26:		this->firstName = firstName;
+    #####:   27:	}
+        -:   28:
+    #####:   29:	void Student::setLastName(const std::string& lastName)
+        -:   30:	{
+    #####:   31:		if (lastName.empty()) throw std::invalid_argument("last name can't be empty");
+        -:   32:
+    #####:   33:		this->lastName = lastName;
+    #####:   34:	}
+        -:   35:
+    #####:   36:	void Student::setGroup(const std::string& group)
+        -:   37:	{
+    #####:   38:		if (group.empty()) throw std::invalid_argument("group can't be empty");
+        -:   39:
+    #####:   40:		this->group = group;
+    #####:   41:	}
+        -:   42:
+    #####:   43:	void Student::setFaculty(const std::string& faculty)
+        -:   44:	{
+    #####:   45:		if (faculty.empty()) throw std::invalid_argument("faculty can't be empty");
+        -:   46:
+    #####:   47:		this->faculty = faculty;
+    #####:   48:	}
+        -:   49:
+    #####:   50:	void Student::setCourse(int course)
+        -:   51:	{
+    #####:   52:		if (course <= 0) throw std::invalid_argument("course must be positive");
+        -:   53:
+    #####:   54:		this->course = course;
+    #####:   55:	}
+        -:   56:}

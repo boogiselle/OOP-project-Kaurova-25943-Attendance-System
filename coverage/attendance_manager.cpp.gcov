@@ -1,0 +1,111 @@
+        -:    0:Source:C:/Users/user/Desktop/dying2/oop/project/my_lib/attendance_manager.cpp
+        -:    0:Graph:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\attendance_manager.cpp.gcno
+        -:    0:Data:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\attendance_manager.cpp.gcda
+        -:    0:Runs:6
+        -:    1:#include "attendance_manager.h"
+        -:    2:#include <stdexcept>
+        -:    3:#include <string>
+        -:    4:
+        -:    5:// validate attendance manager data
+        -:    6:namespace attendance {
+       76:    7:    void AttendanceManager::addStudent(const Student& student)
+        -:    8:    {
+       80:    9:        for (const Student& existing : students)
+        -:   10:        {
+        8:   11:            if (existing.getID() == student.getID()) throw std::invalid_argument("student with this ID already exists");
+        -:   12:        }
+        -:   13:
+       72:   14:        students.push_back(student);
+       72:   15:    }
+        -:   16:
+       72:   17:    void AttendanceManager::addLesson(const Lesson& lesson)
+        -:   18:    {
+      72*:   19:        for (const Lesson& existing : lessons) {
+        4:   20:            if (existing.getID() == lesson.getID()) throw std::invalid_argument("lesson with this ID already exists");
+        -:   21:        }
+        -:   22:
+       68:   23:        lessons.push_back(lesson);
+       68:   24:    }
+        -:   25:
+       72:   26:    void AttendanceManager::addLessonGroup(const LessonGroup& lessonGroup)
+        -:   27:    {
+       72:   28:        bool lessonExists = false;
+        -:   29:
+       76:   30:        for (const Lesson& lesson : lessons) {
+       72:   31:            if (lesson.getID() == lessonGroup.getLessonID())
+        -:   32:            {
+       68:   33:                lessonExists = true;
+       68:   34:                break;
+        -:   35:            }
+        -:   36:        }
+        -:   37:
+       72:   38:        if (!lessonExists) throw std::invalid_argument("lesson doesn't exist");
+        -:   39:
+      68*:   40:        for (const LessonGroup& existing : lessonGroups) {
+    #####:   41:            if (existing.getLessonID() == lessonGroup.getLessonID() &&
+    #####:   42:                existing.getGroup() == lessonGroup.getGroup()) throw std::invalid_argument("this group is already assigned to the lesson");
+        -:   43:        }
+        -:   44:
+       68:   45:        lessonGroups.push_back(lessonGroup);
+       68:   46:    }
+        -:   47:
+       44:   48:    void AttendanceManager::addAttendanceRecord(const AttendanceRecord& record)
+        -:   49:    {
+       44:   50:        std::string studentGroup;
+       44:   51:        bool studentExists = false;
+        -:   52:
+       52:   53:        for (const Student& existing : students)
+        -:   54:        {
+       48:   55:            if (existing.getID() == record.getStudentID())
+        -:   56:            {
+       40:   57:                studentGroup = existing.getGroup();
+       40:   58:                studentExists = true;
+       40:   59:                break;
+        -:   60:            }
+        -:   61:        }
+        -:   62:
+       44:   63:        if (!studentExists) throw std::invalid_argument("student ID doesn't exist");
+        -:   64:
+       40:   65:        bool lessonExists = false;
+        -:   66:
+       44:   67:        for (const Lesson& existing : lessons)
+        -:   68:        {
+       40:   69:            if (existing.getID() == record.getLessonID())
+        -:   70:            {
+       36:   71:                lessonExists = true;
+       36:   72:                break;
+        -:   73:            }
+        -:   74:        }
+        -:   75:
+       40:   76:        if (!lessonExists) throw std::invalid_argument("lesson doesn't exist");
+        -:   77:
+       36:   78:        bool groupExists = false;
+        -:   79:
+       40:   80:        for (const LessonGroup& existing : lessonGroups)
+        -:   81:        {
+       72:   82:            if (existing.getLessonID() == record.getLessonID() &&
+       72:   83:                existing.getGroup() == studentGroup)
+        -:   84:            {
+       32:   85:                groupExists = true;
+       32:   86:                break;
+        -:   87:            }
+        -:   88:        }
+        -:   89:
+       36:   90:        if (!groupExists)
+        4:   91:            throw std::invalid_argument("student's group isn't assigned to this lesson");
+        -:   92:
+      32*:   93:        for (const AttendanceRecord& existing : attendanceRecords)
+        -:   94:        {
+       8*:   95:            if (existing.getStudentID() == record.getStudentID() &&
+        4:   96:                existing.getLessonID() == record.getLessonID())
+        4:   97:                throw std::invalid_argument("attendance record already exists");
+        -:   98:        }
+        -:   99:
+       28:  100:        attendanceRecords.push_back(record);
+       44:  101:    }
+        -:  102:
+       44:  103:    const std::vector<Student>& AttendanceManager::getStudents() const { return students; }
+       40:  104:    const std::vector<Lesson>& AttendanceManager::getLessons() const { return lessons; }
+       28:  105:    const std::vector<LessonGroup>& AttendanceManager::getLessonGroups() const { return lessonGroups; }
+       40:  106:    const std::vector<AttendanceRecord>& AttendanceManager::getAttendanceRecords() const { return attendanceRecords; }
+        -:  107:}

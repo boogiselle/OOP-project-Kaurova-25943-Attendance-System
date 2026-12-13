@@ -1,0 +1,96 @@
+        -:    0:Source:C:/Users/user/Desktop/dying2/oop/project/my_lib/report_generator.cpp
+        -:    0:Graph:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\report_generator.cpp.gcno
+        -:    0:Data:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\report_generator.cpp.gcda
+        -:    0:Runs:6
+        -:    1:#include "report_generator.h"
+        -:    2:#include <sstream>
+        -:    3:#include <stdexcept>
+        -:    4:
+        -:    5:namespace attendance
+        -:    6:{
+       12:    7:    std::string ReportGenerator::generateStudentReport(
+        -:    8:        const AttendanceManager& manager,
+        -:    9:        int studentID
+        -:   10:    )
+        -:   11:    {
+        -:   12:        // find the student by ID
+       12:   13:        const Student* student = nullptr;
+        -:   14:
+       16:   15:        for (const Student& current : manager.getStudents())
+        -:   16:        {
+       12:   17:            if (current.getID() == studentID)
+        -:   18:            {
+        8:   19:                student = &current;
+        8:   20:                break;
+        -:   21:            }
+        -:   22:        }
+        -:   23:
+       12:   24:        if (student == nullptr) // check if student exists
+        4:   25:            throw std::invalid_argument("student doesn't exist");
+        -:   26:
+        -:   27:        // create the report
+        8:   28:        std::ostringstream report;
+        -:   29:
+        8:   30:        report << "Attendance report\n";
+    #####:   31:        report << "Student: " << student->getFirstName()
+        8:   32:            << " " << student->getLastName() << "\n";
+        8:   33:        report << "Group: " << student->getGroup() << "\n\n";
+        -:   34:
+        -:   35:        // count all lessons and attendance statuses
+        8:   36:        int total = 0;
+        8:   37:        int present = 0;
+        8:   38:        int absent = 0;
+        -:   39:
+        -:   40:        // find attendance records for the selected student
+       16:   41:        for (const AttendanceRecord& record : manager.getAttendanceRecords())
+        -:   42:        {
+       8*:   43:            if (record.getStudentID() != studentID)
+    #####:   44:                continue;
+        -:   45:
+        -:   46:            //find the lesson for the attendance record
+        8:   47:            const Lesson* lesson = nullptr;
+        -:   48:
+       8*:   49:            for (const Lesson& current : manager.getLessons())
+        -:   50:            {
+        8:   51:                if (current.getID() == record.getLessonID())
+        -:   52:                {
+        8:   53:                    lesson = &current;
+        8:   54:                    break;
+        -:   55:                }
+        -:   56:            }
+        -:   57:
+       8*:   58:            if (lesson == nullptr)
+    #####:   59:                continue;
+        -:   60:
+        8:   61:            report << lesson->getDate() << " | "
+        8:   62:                << lesson->getSubject() << " | ";
+        -:   63:
+        8:   64:            if (record.getStatus() == AttendanceStatus::Present)
+        -:   65:            {
+        4:   66:                report << "Present\n";
+        4:   67:                present++;
+        -:   68:            }
+        -:   69:            else
+        -:   70:            {
+        4:   71:                report << "Absent\n";
+        4:   72:                absent++;
+        -:   73:            }
+        -:   74:
+        8:   75:            total++;
+        -:   76:        }
+        -:   77:
+        8:   78:        report << "\nTotal lessons: " << total << "\n";
+        8:   79:        report << "Present: " << present << "\n";
+        8:   80:        report << "Absent: " << absent << "\n";
+        -:   81:
+        8:   82:        double percentage = 0.0;
+        -:   83:
+        -:   84:        // calculate attendance percentage
+        8:   85:        if (total > 0)
+        8:   86:            percentage = static_cast<double>(present) / total * 100.0;
+        -:   87:
+        8:   88:        report << "Attendance: " << percentage << "%\n";
+        -:   89:
+       16:   90:        return report.str();
+        8:   91:    }
+        -:   92:}

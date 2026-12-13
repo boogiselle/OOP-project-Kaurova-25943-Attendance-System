@@ -1,0 +1,202 @@
+        -:    0:Source:C:/Users/user/Desktop/dying2/oop/project/my_lib/file_attendance_repository.cpp
+        -:    0:Graph:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\file_attendance_repository.cpp.gcno
+        -:    0:Data:C:\Users\user\Desktop\dying2\oop\project\build\my_lib\CMakeFiles\AttendanceLibrary.dir\file_attendance_repository.cpp.gcda
+        -:    0:Runs:6
+        -:    1:#include "file_attendance_repository.h"
+        -:    2:#include <fstream>
+        -:    3:#include <iomanip>
+        -:    4:#include <stdexcept>
+        -:    5:#include <string>
+        -:    6:
+        -:    7:namespace attendance
+        -:    8:{
+        -:    9:    // polymorphic implementation of the save method
+        8:   10:    void FileAttendanceRepository::save(
+        -:   11:        const AttendanceManager& manager,
+        -:   12:        const std::string& filename
+        -:   13:    )
+        -:   14:    {
+        8:   15:        std::ofstream file(filename);
+        -:   16:
+        8:   17:        if (!file.is_open())
+    #####:   18:            throw std::runtime_error("couldn't open file for saving");
+        -:   19:
+        8:   20:        file << "STUDENTS\n";
+        8:   21:        file << manager.getStudents().size() << "\n";
+        -:   22:
+       16:   23:        for (const Student& student : manager.getStudents())
+        -:   24:        {
+        -:   25:            file << student.getID() << " "
+       16:   26:                << std::quoted(student.getFirstName()) << " "
+       16:   27:                << std::quoted(student.getLastName()) << " "
+       16:   28:                << std::quoted(student.getGroup()) << " "
+       40:   29:                << std::quoted(student.getFaculty()) << " "
+        8:   30:                << student.getCourse() << "\n";
+        -:   31:        }
+        -:   32:
+        8:   33:        file << "LESSONS\n";
+        8:   34:        file << manager.getLessons().size() << "\n";
+        -:   35:
+       16:   36:        for (const Lesson& lesson : manager.getLessons())
+        -:   37:        {
+        -:   38:            file << lesson.getID() << " "
+       16:   39:                << std::quoted(lesson.getSubject()) << " "
+       16:   40:                << std::quoted(lesson.getDate()) << " "
+       32:   41:                << std::quoted(lesson.getTime()) << " "
+        8:   42:                << static_cast<int>(lesson.getType()) << "\n";
+        -:   43:        }
+        -:   44:
+        8:   45:        file << "LESSON GROUPS\n";
+        8:   46:        file << manager.getLessonGroups().size() << "\n";
+        -:   47:
+       16:   48:        for (const LessonGroup& lessonGroup : manager.getLessonGroups())
+        -:   49:        {
+        -:   50:            file << lessonGroup.getLessonID() << " "
+        8:   51:                << std::quoted(lessonGroup.getGroup()) << "\n";
+        -:   52:        }
+        -:   53:
+        8:   54:        file << "ATTENDANCE RECORDS\n";
+        8:   55:        file << manager.getAttendanceRecords().size() << "\n";
+        -:   56:
+       16:   57:        for (const AttendanceRecord& record : manager.getAttendanceRecords())
+        -:   58:        {
+        8:   59:            file << record.getID() << " "
+        8:   60:                << record.getStudentID() << " "
+        8:   61:                << record.getLessonID() << " "
+        8:   62:                << static_cast<int>(record.getStatus()) << "\n";
+        -:   63:        }
+        -:   64:
+        8:   65:        if (!file.good())
+    #####:   66:            throw std::runtime_error("couldn't write data file");
+        8:   67:    }
+        -:   68:
+        -:   69:    // polymorphic implementation of the load method
+        4:   70:    bool FileAttendanceRepository::load(
+        -:   71:        AttendanceManager& manager,
+        -:   72:        const std::string& filename
+        -:   73:    )
+        -:   74:    {
+        4:   75:        std::ifstream file(filename);
+        -:   76:
+        4:   77:        if (!file.is_open())
+    #####:   78:            return false;
+        -:   79:
+        4:   80:        std::string section;
+        -:   81:        int count;
+        -:   82:
+        -:   83:        // load students
+       8*:   84:        if (!std::getline(file >> std::ws, section) ||
+        4:   85:            section != "STUDENTS")
+    #####:   86:            throw std::runtime_error("invalid students section");
+        -:   87:
+       4*:   88:        if (!(file >> count) || count < 0)
+    #####:   89:            throw std::runtime_error("invalid students count");
+        -:   90:
+        8:   91:        for (int i = 0; i < count; i++)
+        -:   92:        {
+        -:   93:            int id;
+        -:   94:            int course;
+        4:   95:            std::string firstName;
+        4:   96:            std::string lastName;
+        4:   97:            std::string group;
+        4:   98:            std::string faculty;
+        -:   99:
+        4:  100:            if (!(file >> id
+        4:  101:                >> std::quoted(firstName)
+    #####:  102:                >> std::quoted(lastName)
+    #####:  103:                >> std::quoted(group)
+        8:  104:                >> std::quoted(faculty)
+        4:  105:                >> course))
+    #####:  106:                throw std::runtime_error("invalid student data");
+        -:  107:
+        4:  108:            manager.addStudent(
+        8:  109:                Student(id, firstName, lastName, group, faculty, course)
+        -:  110:            );
+        4:  111:        }
+        -:  112:
+        -:  113:        // load lessons
+       8*:  114:        if (!std::getline(file >> std::ws, section) ||
+        4:  115:            section != "LESSONS")
+    #####:  116:            throw std::runtime_error("invalid lessons section");
+        -:  117:
+       4*:  118:        if (!(file >> count) || count < 0)
+    #####:  119:            throw std::runtime_error("invalid lessons count");
+        -:  120:
+        8:  121:        for (int i = 0; i < count; i++)
+        -:  122:        {
+        -:  123:            int id;
+        -:  124:            int type;
+        4:  125:            std::string subject;
+        4:  126:            std::string date;
+        4:  127:            std::string time;
+        -:  128:
+        4:  129:            if (!(file >> id
+        4:  130:                >> std::quoted(subject)
+    #####:  131:                >> std::quoted(date)
+        8:  132:                >> std::quoted(time)
+        4:  133:                >> type))
+    #####:  134:                throw std::runtime_error("invalid lesson data");
+        -:  135:
+        4:  136:            if (type < 0 || type > 1)
+    #####:  137:                throw std::runtime_error("invalid lesson type");
+        -:  138:
+        4:  139:            manager.addLesson(
+        8:  140:                Lesson(
+        -:  141:                    id, subject, date, time,
+        -:  142:                    static_cast<LessonType>(type)
+        -:  143:                )
+        -:  144:            );
+        4:  145:        }
+        -:  146:
+        -:  147:        // load lesson groups
+       8*:  148:        if (!std::getline(file >> std::ws, section) ||
+        4:  149:            section != "LESSON GROUPS")
+    #####:  150:            throw std::runtime_error("invalid lesson groups section");
+        -:  151:
+       4*:  152:        if (!(file >> count) || count < 0)
+    #####:  153:            throw std::runtime_error("invalid lesson groups count");
+        -:  154:
+        8:  155:        for (int i = 0; i < count; i++)
+        -:  156:        {
+        -:  157:            int lessonID;
+        4:  158:            std::string group;
+        -:  159:
+        4:  160:            if (!(file >> lessonID >> std::quoted(group)))
+    #####:  161:                throw std::runtime_error("invalid lesson group data");
+        -:  162:
+        4:  163:            manager.addLessonGroup(LessonGroup(lessonID, group));
+        4:  164:        }
+        -:  165:
+        -:  166:        // load attendance records
+       8*:  167:        if (!std::getline(file >> std::ws, section) ||
+        4:  168:            section != "ATTENDANCE RECORDS")
+    #####:  169:            throw std::runtime_error("invalid attendance records section");
+        -:  170:
+       4*:  171:        if (!(file >> count) || count < 0)
+    #####:  172:            throw std::runtime_error("invalid attendance records count");
+        -:  173:
+        8:  174:        for (int i = 0; i < count; i++)
+        -:  175:        {
+        -:  176:            int id;
+        -:  177:            int studentID;
+        -:  178:            int lessonID;
+        -:  179:            int status;
+        -:  180:
+        4:  181:            if (!(file >> id >> studentID >> lessonID >> status))
+    #####:  182:                throw std::runtime_error("invalid attendance record data");
+        -:  183:
+        4:  184:            if (status < 0 || status > 1)
+    #####:  185:                throw std::runtime_error("invalid attendance status");
+        -:  186:
+        4:  187:            manager.addAttendanceRecord(
+        8:  188:                AttendanceRecord(
+        -:  189:                    id, studentID, lessonID,
+        -:  190:                    static_cast<AttendanceStatus>(status)
+        -:  191:                )
+        -:  192:            );
+        -:  193:        }
+        -:  194:
+        4:  195:        return true;
+        4:  196:    }
+        -:  197:}
+        -:  198:
