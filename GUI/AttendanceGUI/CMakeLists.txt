@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.19)
+
+find_package(Qt6 6.5 REQUIRED COMPONENTS Core Widgets LinguistTools)
+
+qt_standard_project_setup()
+
+qt_add_executable(AttendanceGUI
+    main.cpp
+    mainwindow.cpp
+    mainwindow.h
+    mainwindow.ui
+)
+
+target_link_libraries(AttendanceGUI
+    PRIVATE
+        Qt::Core
+        Qt::Widgets
+        AttendanceLibrary
+)
+
+target_compile_definitions(AttendanceGUI
+    PRIVATE
+        ATTENDANCE_DATA_FILE="${CMAKE_SOURCE_DIR}/attendance_data.txt"
+)
